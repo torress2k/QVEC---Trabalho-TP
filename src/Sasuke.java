@@ -13,7 +13,7 @@ public final class Sasuke extends Jogador {
         System.out.println("Após sobreviver ao massacre, Sasuke passou a viver movido pelo desejo de vingança, determinado a ficar forte o suficiente" +
                 " para matar o seu irmão.");
         System.out.println("Após se formar na Academia Ninja, entrou para o Time 7, ao lado de Naruto e Sakura, sob a liderança de Kakashi.");
-        System.out.println("Agora, participa do Exame Chunin buscando testar suas habilidades e se aproximar de seu objetivo de vingar o clã Uchiha.\n");
+        System.out.println("Agora, participa do Exame Chuunin buscando testar suas habilidades e se aproximar de seu objetivo de vingar o clã Uchiha.\n");
         modificarRegra();
     }
 
@@ -21,5 +21,4 @@ public final class Sasuke extends Jogador {
     public void modificarRegra() {
         System.out.println("Regra modificada: o dano adicional dos jutsus é ativado com menos de 40% de vida (em vez de 25%).");
     }
-
 }

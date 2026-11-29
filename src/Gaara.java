@@ -13,7 +13,7 @@ public final class Gaara extends Jogador {
         System.out.println("Após uma experiência traumática envolvendo seu tio Yashamaru, na qual ele tentou assasiná-lo por ordem do Quarto Kazekage(Pai do Gaara),");
         System.out.println("Gaara passou a acreditar que só poderia viver por si mesmo, desenvolvendo uma personalidade fria e violenta.");
         System.out.println("Com habilidades extraordinárias de manipulação da areia, tornou-se um dos ninjas mais temidos de sua vila.");
-        System.out.println("Agora, participa do Exame Chunin ao lado de seus irmãos, Temari e Kankuro, representando a Vila Oculta da Areia.\n");
+        System.out.println("Agora, participa do Exame Chuunin ao lado de seus irmãos, Temari e Kankuro, representando a Vila Oculta da Areia.\n");
         modificarRegra();
     }
 
