@@ -7,12 +7,14 @@ public final class Gaara extends Jogador {
 
     @Override
     public void contarHistoria() {
-        System.out.println("Gaara nasceu na Vila Oculta da Areia e teve Shukaku, a besta de uma cauda, " +
-                "selada em seu corpo ainda antes de nascer. Por causa disso, cresceu sendo temido e rejeitado até mesmo pelas pessoas mais próximas.");
-        System.out.println("Após uma experiência traumática envolvendo seu tio Yashamaru, na qual ele tentou assasiná-lo por ordem do Quarto Kazekage , pai de Gaara, " +
-                "Gaara passou a acreditar que só poderia viver por si mesmo, desenvolvendo uma personalidade fria e violenta.");
-        System.out.println("Com habilidades extraordinárias de manipulação da areia, tornou-se um dos ninjas mais temidos de sua vila. " +
-                "Agora, participa do Exame Chūnin ao lado de seus irmãos, Temari e Kankuro, representando a Vila Oculta da Areia.");
+        System.out.println("\nGaara nasceu na Vila Oculta da Areia e teve Shukaku, a besta de uma cauda, " +
+                "selada em seu corpo ainda antes de nascer. ");
+        System.out.println("Por causa disso, cresceu sendo temido e rejeitado até mesmo pelas pessoas mais próximas.");
+        System.out.println("Após uma experiência traumática envolvendo seu tio Yashamaru, na qual ele tentou assasiná-lo por ordem do Quarto Kazekage(Pai do Gaara),");
+        System.out.println("Gaara passou a acreditar que só poderia viver por si mesmo, desenvolvendo uma personalidade fria e violenta.");
+        System.out.println("Com habilidades extraordinárias de manipulação da areia, tornou-se um dos ninjas mais temidos de sua vila.");
+        System.out.println("Agora, participa do Exame Chunin ao lado de seus irmãos, Temari e Kankuro, representando a Vila Oculta da Areia.\n");
+        modificarRegra();
     }
 
     @Override
