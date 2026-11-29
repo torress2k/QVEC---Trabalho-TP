@@ -1,9 +1,27 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.HashMap;
+import java.util.Map;
 
 public abstract class Jogador {
 
+    //personagens já escolhidos
+    private static final Map<Integer, String> personagensEscolhidos = new HashMap<>();
+
+    public static boolean setPersonagem(int idPersonagem, String nomePersonagem){
+        if(personagensEscolhidos.containsKey(idPersonagem)){
+            return false; // personagem ja foi escolhido
+        }
+        personagensEscolhidos.put(idPersonagem, nomePersonagem);
+        return true; // conseguiu setar o personagem
+    }
+
+    public static void resetarEscolhas(){
+        personagensEscolhidos.clear(); // remove geral
+    }
+
+    //scanner
     protected static final Scanner input = new Scanner(System.in);
 
     protected String nome;
