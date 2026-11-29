@@ -10,6 +10,11 @@ public class Jutsu {
         this.dano = dano;
     }
 
+    @Override
+    public String toString() {
+        return nome + " (custo: " + getCustoChakra() + " chakra, dano: " + dano + ")";
+    }
+
     //getters
     public String getNome() {
         return nome;

@@ -9,15 +9,15 @@ public abstract class Jogador {
     //personagens já escolhidos
     private static final Map<Integer, String> personagensEscolhidos = new HashMap<>();
 
-    public static boolean setPersonagem(int idPersonagem, String nomePersonagem){
-        if(personagensEscolhidos.containsKey(idPersonagem)){
+    public static boolean setPersonagem(int idPersonagem, String nomePersonagem) {
+        if (personagensEscolhidos.containsKey(idPersonagem)) {
             return false; // personagem ja foi escolhido
         }
         personagensEscolhidos.put(idPersonagem, nomePersonagem);
         return true; // conseguiu setar o personagem
     }
 
-    public static void resetarEscolhas(){
+    public static void resetarEscolhas() {
         personagensEscolhidos.clear(); // remove geral
     }
 
@@ -50,12 +50,12 @@ public abstract class Jogador {
 
     public abstract void modificarRegra();
 
-    public boolean estaVivo(){
+    public boolean estaVivo() {
         return hp > 0;
     }
 
-    public void receberDano(int dano){
-        if(defendendo){
+    public void receberDano(int dano) {
+        if (defendendo) {
             dano /= 2;
             defendendo = false;
             System.out.println(nome + " defendeu e reduziu o dano pela metade!");
@@ -64,7 +64,7 @@ public abstract class Jogador {
         System.out.println(nome + " recebeu " + dano + " de dano. HP: " + hp + "/" + hpMaximo);
     }
 
-    public void atacar(Jogador adversario){
+    public void atacar(Jogador adversario) {
         //testando ataque básico
         int dano = 20;
         System.out.println(nome + " usou ataque básico!");
@@ -78,9 +78,9 @@ public abstract class Jogador {
         ultimoJutsu = jutsu; //pra ajudar com a regra de usar jutsus diferentes em sequencia dar mais dano
     }
 
-    public boolean recuperarChakra(){
-        if(jaRecuperouChakra){
-            System.out.println(nome + " Já recuperou chakra nesta batalha!");
+    public boolean recuperarChakra() {
+        if (jaRecuperouChakra) {
+            System.out.println(nome + " já recuperou chakra nesta batalha!");
             return false;
         }
         chakra = Math.min(chakraMaximo, chakra + 30);
@@ -89,7 +89,7 @@ public abstract class Jogador {
         return true;
     }
 
-    public void defender(){
+    public void defender() {
         defendendo = true;
         System.out.println(nome + " está se defendendo!");
     }
@@ -118,7 +118,7 @@ public abstract class Jogador {
 
                 case 2:
                     Jutsu j = escolherJutsu();
-                    if(j != null){
+                    if (j != null) {
                         acaoEscolhida = 2;
                         jutsuEscolhido = j;
                         return;
@@ -162,24 +162,24 @@ public abstract class Jogador {
         }
     }
 
-    private Jutsu escolherJutsu(){
-        for (int i = 0; i < jutsus.size(); i++){
-            System.out.println((i+1) + " - " + jutsus.get(i));
+    private Jutsu escolherJutsu() {
+        for (int i = 0; i < jutsus.size(); i++) {
+            System.out.println((i + 1) + " - " + jutsus.get(i));
         }
         System.out.println("0 - Voltar");
         System.out.print("Escolha o jutsu: ");
-        try{
+        try {
             int idx = Integer.parseInt(input.nextLine().trim());
-            if (idx == 0){
+            if (idx == 0) {
                 return null;
             }
             Jutsu j = jutsus.get(idx - 1);
-            if(chakra < j.getCustoChakra()){
+            if (chakra < j.getCustoChakra()) {
                 System.out.println("Chakra insuficiente!");
                 return null;
             }
             return j;
-        }catch (NumberFormatException | IndexOutOfBoundsException e){
+        } catch (NumberFormatException | IndexOutOfBoundsException e) {
             System.out.println("Jutsu inválido!");
             return null;
         }

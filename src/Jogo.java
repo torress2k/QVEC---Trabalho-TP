@@ -8,7 +8,7 @@ public interface Jogo {
 
     boolean jogoAcabou();
 
-    static int criarNumeroAleatorio(){
+    static int criarNumeroAleatorio() {
         return new Random().nextInt(100) + 1;
     }
 }

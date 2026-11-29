@@ -18,7 +18,7 @@ public final class Gaara extends Jogador {
     }
 
     @Override
-    public void modificarRegra(){
+    public void modificarRegra() {
         System.out.println("Regra modificada: em vez de recuperar chakra, pode escolher criar uma "
                 + "proteção de areia que reduz em 50% o dano nos dois turnos seguintes.");
     }
