@@ -17,7 +17,7 @@ public abstract class Jogador {
     protected Jutsu ultimoJutsu;
 
     //pra usar no pensarEstrategia()
-    protected int acaoEscolhida; // // 1 = ataque, 2 = jutsu, 3 = defender, 4 = recuperar chakra
+    protected int acaoEscolhida; // 1 = ataque, 2 = jutsu, 3 = defender, 4 = recuperar chakra
     protected Jutsu jutsuEscolhido;
 
     protected Jogador(String nome, int hpMaximo, int chakraMaximo) {
@@ -62,7 +62,7 @@ public abstract class Jogador {
 
     public boolean recuperarChakra(){
         if(jaRecuperouChakra){
-            System.out.println(nome + "Já recuperou chakra nesta batalha!");
+            System.out.println(nome + " Já recuperou chakra nesta batalha!");
             return false;
         }
         chakra = Math.min(chakraMaximo, chakra + 30);
@@ -99,7 +99,13 @@ public abstract class Jogador {
                     return;
 
                 case 2:
-                    //tem que fazer a parte de escolherJutsu
+                    Jutsu j = escolherJutsu();
+                    if(j != null){
+                        acaoEscolhida = 2;
+                        jutsuEscolhido = j;
+                        return;
+                    }
+                    break;
                 case 3:
                     acaoEscolhida = 3;
                     return;
@@ -135,6 +141,29 @@ public abstract class Jogador {
             case 4:
                 recuperarChakra();
                 break;
+        }
+    }
+
+    private Jutsu escolherJutsu(){
+        for (int i = 0; i < jutsus.size(); i++){
+            System.out.println((i+1) + " - " + jutsus.get(i));
+        }
+        System.out.println("0 - Voltar");
+        System.out.print("Escolha o jutsu: ");
+        try{
+            int idx = Integer.parseInt(input.nextLine().trim());
+            if (idx == 0){
+                return null;
+            }
+            Jutsu j = jutsus.get(idx - 1);
+            if(chakra < j.getCustoChakra()){
+                System.out.println("Chakra insuficiente!");
+                return null;
+            }
+            return j;
+        }catch (NumberFormatException | IndexOutOfBoundsException e){
+            System.out.println("Jutsu inválido!");
+            return null;
         }
     }
 
