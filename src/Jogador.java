@@ -1,4 +1,11 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
 public abstract class Jogador {
+
+    protected static final Scanner input = new Scanner(System.in);
+
     protected String nome;
     protected int hp; //pontos de vida atual
     protected int hpMaximo; //pontos de vida máximo
@@ -6,18 +13,24 @@ public abstract class Jogador {
     protected int chakraMaximo;
     protected boolean defendendo;
     protected boolean jaRecuperouChakra;
+    protected List<Jutsu> jutsus = new ArrayList<>();
+    protected Jutsu ultimoJutsu;
 
-    public Jogador(String nome, int hp, int hpMaximo, int chakra, int chakraMaximo, boolean defendendo, boolean jaRecuperouChakra) {
+    //pra usar no pensarEstrategia()
+    protected int acaoEscolhida; // // 1 = ataque, 2 = jutsu, 3 = defender, 4 = recuperar chakra
+    protected Jutsu jutsuEscolhido;
+
+    protected Jogador(String nome, int hpMaximo, int chakraMaximo) {
         this.nome = nome;
-        this.hp = hp;
         this.hpMaximo = hpMaximo;
-        this.chakra = chakra;
+        this.hp = hpMaximo;
         this.chakraMaximo = chakraMaximo;
-        this.defendendo = defendendo;
-        this.jaRecuperouChakra = jaRecuperouChakra;
+        this.chakra = chakraMaximo;
     }
 
     public abstract void contarHistoria();
+
+    public abstract void modificarRegra();
 
     public boolean estaVivo(){
         return hp > 0;
@@ -40,6 +53,13 @@ public abstract class Jogador {
         adversario.receberDano(dano);
     }
 
+    public void usarJutsu(Jutsu jutsu, Jogador adversario) {
+        chakra -= jutsu.getCustoChakra();
+        System.out.println(nome + " usou: " + jutsu.getNome() + "!");
+        adversario.receberDano(jutsu.getDano());
+        ultimoJutsu = jutsu; //pra ajudar com a regra de usar jutsus diferentes em sequencia dar mais dano
+    }
+
     public boolean recuperarChakra(){
         if(jaRecuperouChakra){
             System.out.println(nome + "Já recuperou chakra nesta batalha!");
@@ -54,5 +74,79 @@ public abstract class Jogador {
     public void defender(){
         defendendo = true;
         System.out.println(nome + " está se defendendo!");
+    }
+
+    public void pensarEstrategia() {
+        while (true) {
+            System.out.println("\nVez de " + nome + " | HP: " + hp + "/" + hpMaximo + " | Chakra: " + chakra + "/" + chakraMaximo);
+            System.out.println("1 - Ataque básico");
+            System.out.println("2 - Jutsu");
+            System.out.println("3 - Defender");
+            System.out.println("4 - Recuperar Chakra");
+            System.out.print("Escolha: ");
+
+            int opcao;
+            try {
+                opcao = Integer.parseInt(input.nextLine().trim()); // o trim é pra deixar limpo tipo " 67 " vira "67"
+            } catch (NumberFormatException e) {
+                System.out.println("Entrada inválida, digite um número de 1 a 4.");
+                continue;
+            }
+
+            switch (opcao) {
+                case 1:
+                    acaoEscolhida = 1;
+                    return;
+
+                case 2:
+                    //tem que fazer a parte de escolherJutsu
+                case 3:
+                    acaoEscolhida = 3;
+                    return;
+
+                case 4:
+                    if (jaRecuperouChakra) {
+                        System.out.println("Você já recuperou chakra nesta batalha!");
+                    } else {
+                        acaoEscolhida = 4;
+                        return;
+                    }
+                    break;
+
+                default:
+                    System.out.println("Opção inexistente. Escolha de 1 a 4.");
+            }
+        }
+    }
+
+    public void aplicarEstrategia(Jogador adversario) {
+        switch (acaoEscolhida) {
+            case 1:
+                atacar(adversario);
+                break;
+
+            case 2:
+                usarJutsu(jutsuEscolhido, adversario);
+                break;
+            case 3:
+                defender();
+                break;
+
+            case 4:
+                recuperarChakra();
+                break;
+        }
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public int getHp() {
+        return hp;
+    }
+
+    public int getChakra() {
+        return chakra;
     }
 }
