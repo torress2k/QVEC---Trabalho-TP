@@ -13,6 +13,7 @@ public final class Sasuke extends Jogador{
                 " para matar o seu irmão.");
         System.out.println("Após se formar na Academia Ninja, entrou para o Time 7, ao lado de Naruto e Sakura, sob a liderança de Kakashi. Agora, participa do Exame Chūnin buscando testar suas habilidades e se aproximar" +
                 "de seu objetivo de vingar o clã Uchiha.");
+        modificarRegra();
     }
 
     @Override

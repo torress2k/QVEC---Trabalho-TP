@@ -10,6 +10,7 @@ public final class Naruto extends Jogador {
         System.out.println("Naruto Uzumaki nasceu na Vila Oculta da Folha e teve uma infância difícil. " +
                 "Quando ainda era bebê, a Raposa de Nove Caudas foi selada em seu corpo, fazendo com que os moradores da vila o rejeitassem e o tratassem como uma ameaça.");
         System.out.println("Crescendo sozinho, Naruto passou a fazer travessuras para chamar atenção, mas nunca abandonou seu maior sonho de se tornar Hokage e conquistar o respeito de todos.");
+        modificarRegra();
 
     }
 
