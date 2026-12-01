@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class JogoChuunin implements Jogo {
     private ArrayList<Jogador> jogadores = new ArrayList<>();
@@ -128,5 +129,19 @@ public class JogoChuunin implements Jogo {
             System.out.println("  HP restante: " + vencedor.getHp());
         }
         System.out.println("=======================================");
+    }
+
+    public boolean perguntarNovaPartida(){
+        while (true){
+            System.out.println("\n Jogar novamente? (s/n): ");
+            String resposta = Jogador.input.nextLine().trim().toLowerCase();
+            if(resposta.equals("s")){
+                return true;
+            }
+            if(resposta.equals("n")){
+                return false;
+            }
+            System.out.println("Resposta inválida, digite s ou n.");
+        }
     }
 }
