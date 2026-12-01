@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Locale;
 
 public class JogoChuunin implements Jogo {
     private ArrayList<Jogador> jogadores = new ArrayList<>();
@@ -10,13 +9,18 @@ public class JogoChuunin implements Jogo {
         Jogador.resetarEscolhas();
         jogadores.clear();
 
-        //Contexto e regras gerais
-        System.out.println("Durante o Exame Chuunin do Naruto Clássico, Orochimaru invadiu Konoha, interrompendo as lutas finais do torneio.");
-        System.out.println("Com isso, nunca descobrimos quem seria o grande vencedor daquela edição.");
+        //Contexto
+        System.out.println("\nDurante o Exame Chuunin do Naruto Clássico, Orochimaru invadiu Konoha, interrompendo as lutas finais do torneio.");
+        System.out.println("Com isso, nunca descobrimos quem seria o grande vencedor daquela edição...");
         System.out.println("Entre os principais candidatos ao título estavam Naruto, Sasuke e Gaara.\n");
+        pausarTextos();
+
+        //Regras
         System.out.println("=======================================");
         System.out.println("BEM VINDO AO QUEM VENCERIA O EXAME CHUNNIN!");
         System.out.println("=======================================");
+        pausarTextos();
+
         System.out.println("Onde dois ninjas se enfrentam em um duelo por turnos.");
         System.out.println("A cada turno, o jogador escolhe uma ação:");
         System.out.println("  1 - Ataque básico: causa dano sem gastar chakra");
@@ -24,12 +28,14 @@ public class JogoChuunin implements Jogo {
         System.out.println("  3 - Defender: reduz o dano do próximo ataque sofrido");
         System.out.println("  4 - Recuperar chakra: recupera o chakra gasto durante a batalha (apenas uma vez por batalha)");
         System.out.println("Vence quem deixar o adversário sem pontos de vida.");
+        pausarTextos();
 
         //contar as histórias
         Jogador[] personagens = {new Naruto(), new Sasuke(), new Gaara()};
         for (Jogador p : personagens) {
             p.contarHistoria();
             System.out.println("----------------------------------------------------------------------------------------------------------------------------------------------------------------");
+            pausarTextos();
         }
 
         //pra escolher os personagens
@@ -143,5 +149,10 @@ public class JogoChuunin implements Jogo {
             }
             System.out.println("Resposta inválida, digite s ou n.");
         }
+    }
+
+    private void pausarTextos(){
+        System.out.println("\n[Pressione ENTER para continuar]");
+        Jogador.input.nextLine();
     }
 }
