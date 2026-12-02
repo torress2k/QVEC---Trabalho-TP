@@ -22,4 +22,52 @@ public final class Gaara extends Jogador {
         System.out.println("Regra modificada: em vez de recuperar chakra, pode escolher criar uma "
                 + "proteção de areia que reduz em 50% o dano nos dois turnos seguintes.");
     }
+
+    private int protecaoAreia = 0; //quantos ataques ainda serão reduzidos
+
+    @Override
+    public boolean recuperarChakra() {
+        if (jaRecuperouChakra) {
+            System.out.println(nome + " já recuperou chakra nesta batalha!");
+            return false;
+        }
+        while (true){
+            System.out.println("\nO que " + nome + " quer fazer?");
+            System.out.println("1 - Recuperar chakra");
+            System.out.println("2 - Proteção de areia(reduz 50% do dano nos próximos dois ataques)");
+            System.out.println("Escolha:");
+
+            int opcao;
+            try{
+                opcao = Integer.parseInt(Jogador.input.nextLine().trim());
+            }catch (NumberFormatException e){
+                System.out.println("Entrada inválida. Digite 1 ou 2.");
+                continue;
+            }
+
+            switch (opcao){
+                case 1:
+                    return super.recuperarChakra();
+
+                case 2:
+                    protecaoAreia = 2;
+                    jaRecuperouChakra = true;
+                    System.out.println(nome + " cobriu o corpo com uma proteção de areia!");
+                    return true;
+
+                default:
+                    System.out.println("Opção inexistente. Digite 1 ou 2.");
+            }
+        }
+    }
+
+    @Override
+    public void receberDano(int dano) {
+        if(protecaoAreia > 0){
+            dano /= 2;
+            protecaoAreia--;
+            System.out.println("A proteção de areia reduziu o dano em 50%!");
+        }
+        super.receberDano(dano);
+    }
 }
