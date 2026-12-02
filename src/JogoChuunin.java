@@ -23,7 +23,7 @@ public class JogoChuunin implements Jogo {
 
         System.out.println("Onde dois ninjas se enfrentam em um duelo por turnos.");
         System.out.println("A cada turno, o jogador escolhe uma ação:");
-        System.out.println("  1 - Ataque básico: causa dano sem gastar chakra");
+        System.out.println("  1 - Taijutsu: causa dano sem gastar chakra");
         System.out.println("  2 - Jutsu: gasta chakra para causar mais dano com um ataque especial");
         System.out.println("  3 - Defender: reduz o dano do próximo ataque sofrido");
         System.out.println("  4 - Recuperar chakra: recupera o chakra gasto durante a batalha (apenas uma vez por batalha)");
@@ -47,7 +47,7 @@ public class JogoChuunin implements Jogo {
         return jogadores;
     }
 
-    private Jogador escolherPersonagem ( int numeroJogador){
+    private Jogador escolherPersonagem(int numeroJogador) {
         while (true) {
             System.out.println("\nJogador " + numeroJogador + ", escolha o seu ninja:");
             System.out.println("1 - Naruto Uzumaki");
@@ -99,59 +99,59 @@ public class JogoChuunin implements Jogo {
 
     @Override
     public boolean jogoAcabou() {
-        for(Jogador j : jogadores){
-            if(!j.estaVivo()){
+        for (Jogador j : jogadores) {
+            if (!j.estaVivo()) {
                 return true;
             }
         }
         return false;
     }
 
-    public Jogador pontuacao(){
+    public Jogador pontuacao() {
         Jogador j1 = jogadores.get(0);
         Jogador j2 = jogadores.get(1);
 
-        if(!j1.estaVivo() && !j2.estaVivo()){
+        if (!j1.estaVivo() && !j2.estaVivo()) {
             return null; // empatou
         }
 
-        if(!j1.estaVivo()){
+        if (!j1.estaVivo()) {
             return j2;
         }
 
-        if(!j2.estaVivo()){
+        if (!j2.estaVivo()) {
             return j1;
         }
         return null; //ninguém morreu ainda
     }
 
-    public void mostrarResultado(){
+    public void mostrarResultado() {
         Jogador vencedor = pontuacao();
         System.out.println("=======================================");
-        if(vencedor == null){
+        if (vencedor == null) {
             System.out.println("  EMPATE! os dois ninjas caíram.");
-        }else{
+        } else {
             System.out.println("  " + vencedor.getNome() + " venceu o duelo!");
             System.out.println("  HP restante: " + vencedor.getHp());
         }
         System.out.println("=======================================");
     }
 
-    public boolean perguntarNovaPartida(){
-        while (true){
+    public boolean perguntarNovaPartida() {
+        while (true) {
             System.out.println("\n Jogar novamente? (s/n): ");
             String resposta = Jogador.input.nextLine().trim().toLowerCase();
-            if(resposta.equals("s")){
+            if (resposta.equals("s")) {
                 return true;
             }
-            if(resposta.equals("n")){
+            if (resposta.equals("n")) {
                 return false;
             }
             System.out.println("Resposta inválida, digite s ou n.");
         }
     }
 
-    private void pausarTextos(){
+    private void pausarTextos() {
         System.out.println("\n[Pressione ENTER para continuar]");
         Jogador.input.nextLine();
     }

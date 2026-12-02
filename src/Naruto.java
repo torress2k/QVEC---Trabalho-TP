@@ -20,4 +20,9 @@ public final class Naruto extends Jogador {
     public void modificarRegra() {
         System.out.println("Regra modificada: bônus de 15% de dano ao usar jutsus diferentes em turnos consecutivos.");
     }
+
+    @Override
+    protected double getBonusJutsuDiferente(){
+        return 0.15;
+    }
 }

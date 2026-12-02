@@ -65,16 +65,42 @@ public abstract class Jogador {
     }
 
     public void atacar(Jogador adversario) {
-        //testando ataque básico
+        //testando taijutsu
         int dano = 20;
-        System.out.println(nome + " usou ataque básico!");
+        System.out.println(nome + " usou taijutsu!");
         adversario.receberDano(dano);
+    }
+    //regras
+
+    private static double bonus_lowhp = 0.20; // regra 2: +20% de dano
+
+    protected double getBonusJutsuDiferente(){
+        return 0.10; //regra 1: +10% de dano
+    }
+
+    protected double getVidaBaixa(){
+        return 0.25;  //regra 2: vale com menos de 25% de vida
     }
 
     public void usarJutsu(Jutsu jutsu, Jogador adversario) {
         chakra -= jutsu.getCustoChakra();
+        double multilplicador = 1.0;
+
+        //regra 1: jutsus diferentes
+        if(ultimoJutsu != null && !ultimoJutsu.getNome().equals(jutsu.getNome())){
+            multilplicador += getBonusJutsuDiferente();
+            System.out.println("Combo! Jutsus diferentes em sequência causam dano extra!");
+        }
+
+        //regra 2: pouca vida
+        if(hp < (hpMaximo * getVidaBaixa())){
+            multilplicador += bonus_lowhp;
+            System.out.println(nome + " está no limite e luta com mais força!");
+        }
+
+        int dano = (int) Math.round(jutsu.getDano() * multilplicador);
         System.out.println(nome + " usou: " + jutsu.getNome() + "!");
-        adversario.receberDano(jutsu.getDano());
+        adversario.receberDano(dano);
         ultimoJutsu = jutsu; //pra ajudar com a regra de usar jutsus diferentes em sequencia dar mais dano
     }
 
@@ -97,7 +123,7 @@ public abstract class Jogador {
     public void pensarEstrategia() {
         while (true) {
             System.out.println("\nVez de " + nome + " | HP: " + hp + "/" + hpMaximo + " | Chakra: " + chakra + "/" + chakraMaximo);
-            System.out.println("1 - Ataque básico");
+            System.out.println("1 - Taijutsu");
             System.out.println("2 - Jutsu");
             System.out.println("3 - Defender");
             System.out.println("4 - Recuperar Chakra");
@@ -159,6 +185,9 @@ public abstract class Jogador {
             case 4:
                 recuperarChakra();
                 break;
+        }
+        if(acaoEscolhida != 2){
+            ultimoJutsu = null; //reseta o combo caso o jogador não use dois jutsus seguidos.
         }
     }
 

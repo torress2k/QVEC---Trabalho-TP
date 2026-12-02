@@ -21,4 +21,9 @@ public final class Sasuke extends Jogador {
     public void modificarRegra() {
         System.out.println("Regra modificada: o dano adicional dos jutsus é ativado com menos de 40% de vida (em vez de 25%).");
     }
+
+    @Override
+    protected double getVidaBaixa(){
+        return 0.4;
+    }
 }
