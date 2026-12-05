@@ -38,6 +38,7 @@ public abstract class Jogador {
     protected int acaoEscolhida; // 1 = ataque, 2 = jutsu, 3 = defender, 4 = recuperar chakra
     protected Jutsu jutsuEscolhido;
 
+    //construtor
     protected Jogador(String nome, int hpMaximo, int chakraMaximo) {
         this.nome = nome;
         this.hpMaximo = hpMaximo;
@@ -46,6 +47,7 @@ public abstract class Jogador {
         this.chakra = chakraMaximo;
     }
 
+    //metodos abstratos
     public abstract void contarHistoria();
 
     public abstract void modificarRegra();
@@ -68,6 +70,15 @@ public abstract class Jogador {
         //testando taijutsu
         int dano = 20;
         System.out.println(nome + " usou taijutsu!");
+        if(ataqueFalhou()){
+            System.out.println("Mas errou o ataque!");
+            return;
+        }
+
+        if (ataqueCritico()){
+            dano = (int) Math.round(dano * 1.5);
+            System.out.println("Ataque crítico!");
+        }
         adversario.receberDano(dano);
     }
     //regras
@@ -84,6 +95,15 @@ public abstract class Jogador {
 
     public void usarJutsu(Jutsu jutsu, Jogador adversario) {
         chakra -= jutsu.getCustoChakra();
+        System.out.println(nome + " usou: " + jutsu.getNome() + "!");
+
+        //Se o jutsu falhar o chakra continua sendo perdido
+        if(ataqueFalhou()){
+            System.out.println("Mas o jutsu falhou!");
+            ultimoJutsu = jutsu;
+            return;
+        }
+
         double multilplicador = 1.0;
 
         //regra 1: jutsus diferentes
@@ -99,7 +119,12 @@ public abstract class Jogador {
         }
 
         int dano = (int) Math.round(jutsu.getDano() * multilplicador);
-        System.out.println(nome + " usou: " + jutsu.getNome() + "!");
+
+        if(ataqueCritico()){
+            dano = (int) Math.round(dano * 1.3);
+            System.out.println("Ataque crítico!");
+        }
+
         adversario.receberDano(dano);
         ultimoJutsu = jutsu; //pra ajudar com a regra de usar jutsus diferentes em sequencia dar mais dano
     }
@@ -212,6 +237,15 @@ public abstract class Jogador {
             System.out.println("Jutsu inválido!");
             return null;
         }
+    }
+
+    //uso do criarNumeroAleatorio
+    public boolean ataqueFalhou(){
+        return Jogo.criarNumeroAleatorio() <= 10; // 10%
+    }
+
+    public boolean ataqueCritico(){
+        return Jogo.criarNumeroAleatorio() <= 10; // 15%
     }
 
     public String getNome() {

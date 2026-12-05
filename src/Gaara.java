@@ -50,7 +50,7 @@ public final class Gaara extends Jogador {
                     return super.recuperarChakra();
 
                 case 2:
-                    protecaoAreia = 2;
+                    protecaoAreia = 2; //quantos ataques ainda vai durar
                     jaRecuperouChakra = true;
                     System.out.println(nome + " cobriu o corpo com uma proteção de areia!");
                     return true;
