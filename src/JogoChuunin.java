@@ -30,6 +30,19 @@ public class JogoChuunin implements Jogo {
         System.out.println("Vence quem deixar o adversário sem pontos de vida.");
         pausarTextos();
 
+        System.out.println("\n=======================================");
+        System.out.println("            REGRAS ESPECIAIS");
+        System.out.println("=======================================");
+        System.out.println("Regra 1 - Combo de jutsus:");
+        System.out.println("  Usar jutsus diferentes em turnos seguidos dá um bônus de dano ao segundo jutsu.");
+        System.out.println("  Atacar ou defender no meio quebra a sequência.\n");
+        System.out.println("Regra 2 - Força no limite:");
+        System.out.println("  Com menos de 25% de vida, seus jutsus causam dano adicional.\n");
+        System.out.println("Regra 3 - Recuperação única:");
+        System.out.println("  A ação de recuperar chakra só pode ser usada uma vez por batalha.\n");
+        System.out.println("Cada ninja tem uma vantagem que modifica uma dessas regras. Conheça os personagens a seguir!");
+        pausarTextos();
+
         //contar as histórias
         Jogador[] personagens = {new Naruto(), new Sasuke(), new Gaara()};
         for (Jogador p : personagens) {
