@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public interface Jogo {
-    ArrayList<Jogador> iniciarJogo();
+     ArrayList<Jogador> iniciarJogo();
 
     void jogarTurno(Jogador atual, Jogador adversario);
 

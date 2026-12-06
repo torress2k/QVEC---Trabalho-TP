@@ -121,32 +121,17 @@ public class JogoChuunin implements Jogo {
     }
 
     public Jogador pontuacao() {
-        Jogador j1 = jogadores.get(0);
-        Jogador j2 = jogadores.get(1);
-
-        if (!j1.estaVivo() && !j2.estaVivo()) {
-            return null; // empatou
+        if(!jogadores.get(0).estaVivo()){
+            return jogadores.get(1);
         }
-
-        if (!j1.estaVivo()) {
-            return j2;
-        }
-
-        if (!j2.estaVivo()) {
-            return j1;
-        }
-        return null; //ninguém morreu ainda
+        return jogadores.get(0);
     }
 
     public void mostrarResultado() {
         Jogador vencedor = pontuacao();
         System.out.println("=======================================");
-        if (vencedor == null) {
-            System.out.println("  EMPATE! os dois ninjas caíram.");
-        } else {
-            System.out.println("  " + vencedor.getNome() + " venceu o duelo!");
-            System.out.println("  HP restante: " + vencedor.getHp());
-        }
+        System.out.println("  " + vencedor.getNome() + " venceu o duelo!");
+        System.out.println("  HP restante: " + vencedor.getHp());
         System.out.println("=======================================");
     }
 
